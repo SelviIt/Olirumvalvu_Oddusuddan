@@ -1,0 +1,31 @@
+dropdown list
+
+civilStatus
+district
+gsDivision
+dsDivision
+relationship
+disablityReason
+disablityType
+educationQualification
+profession
+toolsAreUsed
+toolsName
+typeOfHouse
+vulnerableParts
+experience
+capitalType
+capitalMainType
+expenseType
+income
+ownershipOfLand
+typeOfHouse
+characterOfStool
+drinkingWater
+elictricityFacility
+organizationType
+typeOfAssistense
+typeOfLoss
+detailOfLoss
+reasonForLoss
+[viyabara nilaiyam]

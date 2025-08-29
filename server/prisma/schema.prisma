@@ -1,0 +1,290 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model User {
+    id        Int      @id @default(autoincrement())
+    userId    String   @unique
+    userName  String
+    password  String
+    roleName  String
+    isActive  Boolean  @default(true)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+
+model Dropdown {
+    id         Int       @id @default(autoincrement())
+    itemName   String
+    itemType   String
+    filterType String?
+    isActive   Boolean   @default(true)
+    createdAt  DateTime  @default(now())
+    updatedAt  DateTime? @updatedAt
+}
+
+model GeneralInformation {
+    id                                  Int                                   @id @default(autoincrement())
+    codeNo                              String                                @unique
+    groupName                           String
+    evaluationDate                      DateTime
+    evaluatorName                       String
+    headOfHousehold                     String
+    disabledPerson                      DisabledPerson[]
+    informationProvider                 InformationProvider[]
+    address                             Address[]
+    familyMembers                       FamilyMembers[]
+    otherInformationAboutDisabledPerson OtherInformationAboutDisabledPerson[]
+    capitalRecord                       CapitalRecord[]
+    financialRecord                     FinancialRecord[]
+    externalSupport                     ExternalSupport[]
+    geoLocation                         GeoLocation[]
+    businessPlan                        BusinessPlan[]
+    familyLoss                          FamilyLoss[]
+    confirmation                        Confirmation[]
+    isActive                            Boolean?                              @default(true)
+    createdAt                           DateTime                              @default(now())
+    updatedAt                           DateTime                              @updatedAt
+}
+
+model DisabledPerson {
+    id                    Int                     @id @default(autoincrement())
+    firstName             String
+    lastName              String
+    dob                   DateTime
+    profileImage          String?
+    nicNumber             String?
+    civilStatus           String?
+    phoneNumber           String?
+    gender                String
+    generalInformationId  Int
+    generalInformation    GeneralInformation      @relation(fields: [generalInformationId], references: [id])
+    disabilityInformation DisabilityInformation[]
+    assessedNeed          AssessedNeed[]
+    identifiedIssue       IdentifiedIssue[]
+    createdAt             DateTime                @default(now())
+    updatedAt             DateTime                @updatedAt
+}
+
+model InformationProvider {
+    id                   Int                @id @default(autoincrement())
+    providerName         String
+    relationship         String
+    gender               String?
+    dob                  DateTime?
+    nicNumber            String?
+    civilStatus          String?
+    generalInformationId Int
+    generalInformation   GeneralInformation @relation(fields: [generalInformationId], references: [id])
+    createdAt            DateTime           @default(now())
+    updatedAt            DateTime           @updatedAt
+}
+
+model Address {
+    id                   Int                @id @default(autoincrement())
+    district             String
+    dsDivision           String
+    gsDivision           String
+    addressDescription   String?
+    phoneNumber          String?
+    generalInformationId Int
+    generalInformation   GeneralInformation @relation(fields: [generalInformationId], references: [id])
+    createdAt            DateTime           @default(now())
+    updatedAt            DateTime           @updatedAt
+}
+
+model FamilyMembers {
+    id           Int       @id @default(autoincrement())
+    firstName    String?
+    lastName     String
+    relationship String
+    gender       String
+    dob          DateTime?
+    profession   String?
+    civilStatus  String?
+
+    generalInformationId Int
+    generalInformation   GeneralInformation @relation(fields: [generalInformationId], references: [id])
+    createdAt            DateTime           @default(now())
+    updatedAt            DateTime           @updatedAt
+}
+
+model DisabilityInformation {
+    id                      Int            @id @default(autoincrement())
+    disabilityType          String
+    explainTypeOfDisability String?
+    reasonOfDisability      String
+    yearOfDisability        String
+    disabledPersonId        Int
+    vulnerablePart          String?
+    disabledPerson          DisabledPerson @relation(fields: [disabledPersonId], references: [id])
+    toolsAreUsed            ToolsAreUsed[]
+    createdAt               DateTime       @default(now())
+    updatedAt               DateTime       @updatedAt
+}
+
+model ToolsAreUsed {
+    id                     Int                   @id @default(autoincrement())
+    toolName               String[]
+    disablityInformationId Int
+    notes                  String?
+    disabilityInformation  DisabilityInformation @relation(fields: [disablityInformationId], references: [id])
+    createdAt              DateTime              @default(now())
+    updatedAt              DateTime              @updatedAt
+}
+
+model BusinessPlan {
+    id                    Int                 @id @default(autoincrement())
+    proposedProject       String
+    conductPerson         String
+    strengths             String?
+    weaknesses            String?
+    expectedMonthlyIncome String?
+    generalInformationId  Int
+    generalInformation    GeneralInformation? @relation(fields: [generalInformationId], references: [id])
+    createdAt             DateTime            @default(now())
+    updatedAt             DateTime            @updatedAt
+}
+
+model OtherInformationAboutDisabledPerson {
+    id                          Int                @id @default(autoincrement())
+    movement                    String
+    selfCare                    String
+    educationQualifications     String
+    technologySkills            String?
+    financialAccountingSkills   String?
+    marketingSkills             String?
+    experience                  String?
+    explainExperience           String?
+    personality                 String?
+    mindObstacle                String?
+    environment                 String?
+    identifiedFacilitiesImprove String?
+    planForImprovement          String?
+    identifiedNeeds             String?
+    notes                       String?
+    moderatorComment            String?
+    earningBeforeDisability     String?
+    earningCurrently            String?
+    futurePlan                  String?
+    generalInformationId        Int
+    generalInformation          GeneralInformation @relation(fields: [generalInformationId], references: [id])
+    createdAt                   DateTime           @default(now())
+    updatedAt                   DateTime           @updatedAt
+}
+
+model CapitalRecord {
+    id                   Int                @id @default(autoincrement())
+    capitalMainType      String
+    capitalType          String?
+    capitalDetails       String
+    capitalCount         String?
+    notes                String?
+    generalInformationId Int
+    generalInformation   GeneralInformation @relation(fields: [generalInformationId], references: [id])
+    createdAt            DateTime           @default(now())
+    updatedAt            DateTime           @updatedAt
+}
+
+model FinancialRecord {
+    id                   Int                @id @default(autoincrement())
+    incomeExpence        String
+    inExDescription      String
+    amount               String
+    monthOfYear          String?
+    who                  String?
+    generalInformationId Int
+    generalInformation   GeneralInformation @relation(fields: [generalInformationId], references: [id])
+    createdAt            DateTime           @default(now())
+    updatedAt            DateTime           @updatedAt
+}
+
+model AssessedNeed {
+    id                              Int            @id @default(autoincrement())
+    movingEquipment                 String?
+    alternativeToDailyActivities    String?
+    homeModifications               String?
+    ownershipOfLand                 String
+    typeOfHouse                     String
+    charactorOfStools               String
+    drinkingWater                   String
+    durationForDrinkingWater        String?
+    electricityFacility             String
+    modificationInInstruments       String?
+    trainingsSoftTechnicalSkills    String?
+    helpNeededToBoostSelfConfidence String?
+    disabledPersonId                Int
+    disabledPerson                  DisabledPerson @relation(fields: [disabledPersonId], references: [id])
+    createdAt                       DateTime       @default(now())
+    updatedAt                       DateTime       @updatedAt
+}
+
+model ExternalSupport {
+    id                   Int                @id @default(autoincrement())
+    organizationType     String
+    organizationName     String
+    typeOfAssistance     String
+    itemDescription      String?
+    dateReceived         DateTime?
+    notes                String?
+    generalInformationId Int
+    generalInformation   GeneralInformation @relation(fields: [generalInformationId], references: [id])
+    createdAt            DateTime           @default(now())
+    updatedAt            DateTime           @updatedAt
+}
+
+model GeoLocation {
+    id                    Int                @id @default(autoincrement())
+    name                  String
+    lat                   Float
+    lng                   Float
+    locationTakenViaPhone String?
+    generalInformationId  Int
+    generalInformation    GeneralInformation @relation(fields: [generalInformationId], references: [id])
+    createdAt             DateTime           @default(now())
+    updatedAt             DateTime           @updatedAt
+}
+
+model FamilyLoss {
+    id                   Int                @id @default(autoincrement())
+    typeOfLoss           String
+    detailOfLoss         String
+    amountDescription    String?
+    incidentDate         DateTime
+    reasonForLoss        String
+    notes                String?
+    receivedCompensation String
+    compensationDetails  String?
+    generalInformationId Int
+    generalInformation   GeneralInformation @relation(fields: [generalInformationId], references: [id])
+    createdAt            DateTime           @default(now())
+    updatedAt            DateTime           @updatedAt
+}
+
+model Confirmation {
+    id                   Int                @id @default(autoincrement())
+    hasconfirmation      Boolean
+    confirmerType        String
+    confirmerName        String
+    confirmDate          DateTime
+    confirmerSignature   String
+    generalInformationId Int
+    generalInformation   GeneralInformation @relation(fields: [generalInformationId], references: [id])
+    createdAt            DateTime           @default(now())
+    updatedAt            DateTime           @updatedAt
+}
+
+model IdentifiedIssue {
+    id               Int            @id @default(autoincrement())
+    disabledPersonId Int
+    vulnerablePart   String
+    explain          String
+    disabledPerson   DisabledPerson @relation(fields: [disabledPersonId], references: [id])
+    createdAt        DateTime       @default(now())
+    updatedAt        DateTime       @updatedAt
+}
